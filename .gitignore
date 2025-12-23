@@ -1,0 +1,24 @@
+# Скомпилированные файлы
+*.exe
+*.out
+*.app
+*.o
+*.a
+
+# Исключения
+!*.cpp
+!*.h
+!*.txt
+!README.md
+!Makefile
+
+# Системные файлы
+.DS_Store
+.vscode/
+output/
+tempCodeRunnerFile.cpp
+
+# Бинарные файлы
+Cart
+FoodDeliveryApp
+User
