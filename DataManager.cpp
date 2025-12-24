@@ -9,6 +9,29 @@ void DataManager::addUser(const User& user) {
     users.push_back(user);
 }
 
+bool DataManager::removeUserById(int id) {
+    for (auto it = users.begin(); it != users.end(); ++it) {
+        if (it->getId() == id) {
+            users.erase(it);
+            return true;
+        }
+    }
+    return false;
+}
+
+bool DataManager::removeOrdersByUserId(int userId) {
+    bool removed = false;
+    for (auto it = orders.begin(); it != orders.end(); ) {
+        if (it->getUserId() == userId) {
+            it = orders.erase(it);
+            removed = true;
+        } else {
+            ++it;
+        }
+    }
+    return removed;
+}
+
 User* DataManager::getUserById(int id) {
     for (auto& user : users) {
         if (user.getId() == id) return &user;
@@ -31,6 +54,16 @@ const std::vector<User>& DataManager::getAllUsers() const {
 
 void DataManager::addProduct(const Product& product) {
     products.push_back(product);
+}
+
+bool DataManager::removeProductById(int id) {
+    for (auto it = products.begin(); it != products.end(); ++it) {
+        if (it->getId() == id) {
+            products.erase(it);
+            return true;
+        }
+    }
+    return false;
 }
 
 // Non-const версия (для обычного использования)
@@ -144,5 +177,19 @@ void DataManager::loadOrdersFromFile(const std::string& file) {
         if (!line.empty()) {
             orders.push_back(Order::fromFileString(line));
         }
+    }
+}
+
+void DataManager::saveAll(const std::string& usersFile,
+                          const std::string& productsFile,
+                          const std::string& ordersFile) const {
+    saveUsersToFile(usersFile);
+    saveProductsToFile(productsFile);
+    saveOrdersToFile(ordersFile);
+}
+
+void DataManager::updateAllOrders() {
+    for (auto& order : orders) {
+        order.updateStatus();
     }
 }

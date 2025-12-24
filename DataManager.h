@@ -18,12 +18,15 @@ public:
 
     // === Пользователи ===
     void addUser(const User& user);
+    bool removeUserById(int id);
+    bool removeOrdersByUserId(int userId);
     User* getUserById(int id);
     User* getUserByLogin(const std::string& login);
     const std::vector<User>& getAllUsers() const;
 
     // === Товары ===
     void addProduct(const Product& product);
+    bool removeProductById(int id);
     
     // Нужны ДВА метода: const и non-const версии
     const Product* getProductById(int id) const;  // Для const объектов
@@ -48,6 +51,14 @@ public:
     void loadUsersFromFile(const std::string& file);
     void loadProductsFromFile(const std::string& file);
     void loadOrdersFromFile(const std::string& file);
+    
+    // Обновление статусов всех заказов
+    void updateAllOrders();
+
+    // Сохранить все данные в стандартные файлы
+    void saveAll(const std::string& usersFile = "users.txt",
+                 const std::string& productsFile = "products.txt",
+                 const std::string& ordersFile = "orders.txt") const;
 };
 
 #endif
